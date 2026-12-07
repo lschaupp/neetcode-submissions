@@ -1,0 +1,18 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        hash_map = {}
+        for b in nums:
+            if b in hash_map:
+                hash_map[b] += 1
+            else:
+                hash_map[b] = 1
+        max_freq = max(hash_map.values())
+        freq = [[] for _ in range(max_freq + 1)]
+        for num, count in hash_map.items():
+            freq[count].append(num)
+        final = []
+        for i in range(max_freq, 0, -1):
+            for num in freq[i]:
+                final.append(num)
+                if len(final) == k:
+                    return final
